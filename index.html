@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Saludable</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">+</span><span>Campus <b>Saludable</b></span></div>
+    <div class="top-user"><span class="avatar">CS</span><span>Portal universitario</span></div>
+  </header>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <p class="side-label">ESPACIOS</p>
+      <button class="nav-btn active" data-screen="student"><span>⌂</span> Estudiantes</button>
+      <button class="nav-btn" data-screen="professional"><span>✚</span> Profesionales</button>
+      <button class="nav-btn" data-screen="admin"><span>▦</span> Administración</button>
+      <div class="sidebar-note">
+        <span class="note-icon">♥</span>
+        <b>Tu bienestar importa</b>
+        <small>Encuentra servicios y organiza tus actividades en un solo lugar.</small>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <section id="student" class="screen active">
+        <div class="welcome">
+          <div><p class="eyebrow">CAMPUS SALUDABLE / ESTUDIANTES</p><h1>¡Hola! Organiza tu bienestar</h1><p class="muted">Cuida tu alimentación y mantente activo a tu ritmo.</p></div>
+          <div class="date-pill">● Semana del 10 al 16 de diciembre</div>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-icon green">S/</span><div><small>Presupuesto diario</small><strong>S/ 20.00</strong></div></article>
+          <article class="stat-card"><span class="stat-icon orange">◷</span><div><small>Actividades esta semana</small><strong>3 reservadas</strong></div></article>
+          <article class="stat-card"><span class="stat-icon purple">♡</span><div><small>Meta de bienestar</small><strong>En progreso</strong></div></article>
+        </div>
+        <div class="section-heading"><div><p class="eyebrow">ALIMENTACIÓN</p><h2>Comidas saludables</h2></div><button class="text-button" id="showAllMeals">Ver todas →</button></div>
+        <div class="meal-grid">
+          <article class="meal-card"><div class="meal-art salad">🥗</div><div class="meal-info"><span class="tag">Balanceado</span><h3>Bowl de pollo</h3><p>Pollo, quinoa y vegetales</p><div class="meal-bottom"><b>S/ 14.00</b><button class="small-btn reserve-meal" data-meal="Bowl de pollo">Reservar</button></div></div></article>
+          <article class="meal-card"><div class="meal-art pasta">🍝</div><div class="meal-info"><span class="tag">Energético</span><h3>Pasta integral</h3><p>Con salsa de tomate natural</p><div class="meal-bottom"><b>S/ 17.00</b><button class="small-btn reserve-meal" data-meal="Pasta integral">Reservar</button></div></div></article>
+          <article class="meal-card"><div class="meal-art fruit">🍓</div><div class="meal-info"><span class="tag">Ligero</span><h3>Yogur con frutas</h3><p>Yogur, fresas y granola</p><div class="meal-bottom"><b>S/ 9.00</b><button class="small-btn reserve-meal" data-meal="Yogur con frutas">Reservar</button></div></div></article>
+        </div>
+        <div class="two-col">
+          <article class="panel"><div class="section-heading"><div><p class="eyebrow">PLANIFICACIÓN</p><h2>Mi horario</h2></div><button class="icon-button" aria-label="Editar horario">✎</button></div><div class="schedule-row"><span class="day">LUN</span><div><b>Entrenamiento funcional</b><small>Gimnasio · 4:00 p. m.</small></div><span class="status">Reservado</span></div><div class="schedule-row"><span class="day">MIÉ</span><div><b>Asesoría nutricional</b><small>Consultorio 2 · 11:00 a. m.</small></div><span class="status">Reservado</span></div><div class="schedule-row"><span class="day">VIE</span><div><b>Yoga</b><small>Losas deportivas · 5:00 p. m.</small></div><span class="status">Pendiente</span></div></article>
+          <article class="ai-panel"><div class="ai-title"><span class="ai-spark">✦</span><div><p class="eyebrow">ASISTENTE INTELIGENTE</p><h2>Una sugerencia para ti</h2></div></div><p id="studentSuggestion">Según tu presupuesto y horario, el bowl de pollo es una buena opción para hoy.</p><div class="ai-actions"><button class="primary-btn" id="acceptSuggestion">Aceptar sugerencia</button><button class="outline-btn" id="changeSuggestion">Ver otra</button></div><small class="control-note">Tú decides: puedes modificar o rechazar cualquier recomendación.</small></article>
+        </div>
+        <div id="studentMessage" class="message" role="status"></div>
+      </section>
+
+      <section id="professional" class="screen">
+        <div class="welcome"><div><p class="eyebrow">CAMPUS SALUDABLE / PROFESIONALES</p><h1>Panel de profesionales</h1><p class="muted">Gestiona consultas y acompaña el progreso de los estudiantes.</p></div><div class="date-pill">● Panel actualizado</div></div>
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-icon orange">✉</span><div><small>Consultas pendientes</small><strong id="pendingCount">8</strong></div></article>
+          <article class="stat-card"><span class="stat-icon green">✓</span><div><small>Consultas atendidas</small><strong>24</strong></div></article>
+          <article class="stat-card"><span class="stat-icon purple">♡</span><div><small>Estudiantes en seguimiento</small><strong>12</strong></div></article>
+        </div>
+        <div class="section-heading"><div><p class="eyebrow">BANDEJA DE ENTRADA</p><h2>Consultas recientes</h2></div><button class="outline-btn" id="filterConsults">Todas las consultas</button></div>
+        <div class="panel table-panel"><div class="table-wrap"><table><thead><tr><th>ESTUDIANTE</th><th>TIPO DE CONSULTA</th><th>FECHA</th><th>ESTADO</th><th>ACCIÓN</th></tr></thead><tbody id="consultRows">
+          <tr><td><b>María Torres</b><small>20261234</small></td><td>Alimentación</td><td>10 dic.</td><td><span class="pill pending">Pendiente</span></td><td><button class="small-btn classify-btn">Clasificar</button></td></tr>
+          <tr><td><b>Diego Ramos</b><small>20264567</small></td><td>Actividad física</td><td>10 dic.</td><td><span class="pill pending">Pendiente</span></td><td><button class="small-btn classify-btn">Clasificar</button></td></tr>
+          <tr><td><b>Lucía Pérez</b><small>20267890</small></td><td>Bienestar</td><td>09 dic.</td><td><span class="pill done">Atendida</span></td><td><button class="small-btn secondary-btn">Ver ficha</button></td></tr>
+        </tbody></table></div></div>
+        <article class="ai-panel professional-ai"><div class="ai-title"><span class="ai-spark">✦</span><div><p class="eyebrow">ASISTENTE INTELIGENTE</p><h2>Clasificación sugerida</h2></div></div><p>La IA puede sugerir una categoría para cada consulta y acelerar la organización de la bandeja.</p><div class="suggestion-box"><span>Consulta seleccionada</span><b id="classificationText">María Torres · Alimentación</b><span class="pill ai-pill">Sugerencia: Nutrición</span></div><div class="ai-actions"><button class="primary-btn" id="confirmClass">Confirmar clasificación</button><button class="outline-btn" id="editClass">Corregir categoría</button></div><small class="control-note">El profesional revisa y puede corregir la sugerencia antes de guardarla.</small></article>
+        <div id="professionalMessage" class="message" role="status"></div>
+      </section>
+
+      <section id="admin" class="screen">
+        <div class="welcome"><div><p class="eyebrow">CAMPUS SALUDABLE / ADMINISTRACIÓN</p><h1>Gestión de actividades</h1><p class="muted">Organiza las inscripciones, la capacidad y la asistencia.</p></div><div class="date-pill">● Periodo 2026-II</div></div>
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-icon green">▦</span><div><small>Actividades activas</small><strong>6</strong></div></article>
+          <article class="stat-card"><span class="stat-icon orange">♟</span><div><small>Inscritos hoy</small><strong>48</strong></div></article>
+          <article class="stat-card"><span class="stat-icon purple">✓</span><div><small>Asistencia registrada</small><strong id="attendanceCount">18</strong></div></article>
+        </div>
+        <div class="section-heading"><div><p class="eyebrow">CONTROL DE PARTICIPACIÓN</p><h2>Registro de asistencia</h2></div><button class="outline-btn" id="exportBtn">↓ Exportar reporte</button></div>
+        <article class="panel">
+          <div class="filters"><label>Actividad<select id="activityFilter"><option>Entrenamiento funcional</option><option>Yoga</option><option>Nutrición deportiva</option></select></label><label>Grupo<select><option>Grupo A</option><option>Grupo B</option></select></label><label>Fecha<input type="date" value="2026-12-10"></label></div>
+          <div class="table-wrap"><table><thead><tr><th>ESTUDIANTE</th><th>CÓDIGO</th><th>ASISTENCIA</th></tr></thead><tbody id="attendanceRows">
+            <tr><td><b>María Torres</b></td><td>20261234</td><td><div class="attendance-actions"><button class="attend-btn selected" data-state="Asistió">Asistió</button><button class="absent-btn" data-state="No asistió">No asistió</button></div></td></tr>
+            <tr><td><b>Diego Ramos</b></td><td>20264567</td><td><div class="attendance-actions"><button class="attend-btn" data-state="Asistió">Asistió</button><button class="absent-btn selected" data-state="No asistió">No asistió</button></div></td></tr>
+            <tr><td><b>Lucía Pérez</b></td><td>20267890</td><td><div class="attendance-actions"><button class="attend-btn" data-state="Asistió">Asistió</button><button class="absent-btn" data-state="No asistió">No asistió</button></div></td></tr>
+          </tbody></table></div>
+          <div class="table-footer"><span id="attendanceMessage">Los cambios se guardan al confirmar.</span><button class="primary-btn" id="saveAttendance">Guardar asistencia</button></div>
+        </article>
+        <article class="ai-panel admin-ai"><div class="ai-title"><span class="ai-spark">✦</span><div><p class="eyebrow">ASISTENTE INTELIGENTE</p><h2>Registro automático sugerido</h2></div></div><p>La IA puede proponer registros a partir de la lista de participantes. El administrativo debe verificar los datos antes de guardarlos.</p><div class="ai-actions"><button class="primary-btn" id="verifyAttendance">Verificar registros sugeridos</button><button class="outline-btn" id="undoAttendance">Deshacer último cambio</button></div></article>
+        <div id="adminMessage" class="message" role="status"></div>
+      </section>
+    </main>
+  </div>
+  <footer>Campus Saludable · Prototipo académico de práctica · 2026</footer>
+  <script src="script.js"></script>
+</body>
+</html>
